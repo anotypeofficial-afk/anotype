@@ -1,0 +1,133 @@
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Wedding invitation templates",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Heer & Pheras",
+      "url": "https://anotype.com/preview/theme/punjabisikhtheme",
+      "image": "/assets/images/misc/landscape.jpg"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Fairytale Storybook",
+      "url": "https://anotype.com/preview/theme/fairytaletheme",
+      "image": "/assets/images/misc/landscape.jpg"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Radha Krishna",
+      "url": "https://anotype.com/preview/theme/radhakrishnatheme",
+      "image": "/assets/images/misc/landscape.jpg"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "Garden Window",
+      "url": "https://anotype.com/preview/theme/gardenwindowtheme",
+      "image": "/assets/images/misc/landscape.jpg"
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Starlight Reception",
+      "url": "https://anotype.com/preview/theme/rubywaltztheme",
+      "image": "/assets/images/misc/landscape.jpg"
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Noor-e-Nikah",
+      "url": "https://anotype.com/preview/theme/noornikahtheme",
+      "image": "/assets/images/misc/landscape.jpg"
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "Royal Blush",
+      "url": "https://anotype.com/preview/theme/royalblushtheme",
+      "image": "/assets/images/misc/landscape.jpg"
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "Beach & Coastal Ocean",
+      "url": "https://anotype.com/preview/theme/beachtheme",
+      "image": "/assets/images/misc/landscape.jpg"
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "Blush & Gold",
+      "url": "https://anotype.com/preview/theme/blushtheme",
+      "image": "/assets/images/misc/landscape.jpg"
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "Modern Bliss",
+      "url": "https://anotype.com/preview/theme/modernblisstemplate",
+      "image": "/assets/images/misc/landscape.jpg"
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "Golden Memories",
+      "url": "https://anotype.com/preview/theme/goldenmemoriestemplate",
+      "image": "/assets/images/misc/landscape.jpg"
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "name": "Ivory & Gold",
+      "url": "https://anotype.com/preview/theme/ivorygoldtheme",
+      "image": "/assets/images/misc/landscape.jpg"
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "name": "Temple Tales",
+      "url": "https://anotype.com/preview/theme/templetalestemplate",
+      "image": "/assets/images/misc/landscape.jpg"
+    },
+    {
+      "@type": "ListItem",
+      "position": 14,
+      "name": "Sage & Gold Luxury",
+      "url": "https://anotype.com/preview/theme/sagegoldtheme",
+      "image": "/assets/images/misc/landscape.jpg"
+    },
+    {
+      "@type": "ListItem",
+      "position": 15,
+      "name": "Sage Elegance",
+      "url": "https://anotype.com/preview/theme/sageelegancetheme",
+      "image": "/assets/images/misc/landscape.jpg"
+    },
+    {
+      "@type": "ListItem",
+      "position": 16,
+      "name": "Royal Maroon & Gold",
+      "url": "https://anotype.com/preview/theme/royalmaroontheme",
+      "image": "/assets/images/misc/landscape.jpg"
+    },
+    {
+      "@type": "ListItem",
+      "position": 17,
+      "name": "Crimson & Ivory Luxury",
+      "url": "https://anotype.com/preview/theme/crimsonivortheme",
+      "image": "/assets/images/misc/landscape.jpg"
+    },
+    {
+      "@type": "ListItem",
+      "position": 18,
+      "name": "Botanical Bloom",
+      "url": "https://anotype.com/preview/theme/botanicalbloomtheme",
+      "image": "/assets/images/misc/landscape.jpg"
+    }
+  ]
+}

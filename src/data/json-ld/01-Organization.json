@@ -1,0 +1,12 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "ANOTYPE",
+  "url": "https://anotype.com",
+  "email": "contact@anotype.com",
+  "description": "Cinematic digital wedding invitation websites with video entry, RSVP tracking, event timelines, and photo stories. Built for modern, multicultural, and destination weddings worldwide. From ₹599, one-time.",
+  "logo": "/assets/images/misc/og-default.jpg",
+  "sameAs": [
+    "https://www.instagram.com/anotype.official/"
+  ]
+}

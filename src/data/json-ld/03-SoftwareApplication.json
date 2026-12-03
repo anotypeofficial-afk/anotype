@@ -1,0 +1,15 @@
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ANOTYPE",
+  "url": "https://anotype.com",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Web",
+  "description": "Cinematic digital wedding invitation websites with video entry, RSVP tracking, event timelines, and photo stories. Built for modern, multicultural, and destination weddings worldwide. From ₹599, one-time.",
+  "offers": {
+    "@type": "AggregateOffer",
+    "priceCurrency": "INR",
+    "lowPrice": "599",
+    "offerCount": 18
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "viewport": [
+    "width=device-width, initial-scale=1, viewport-fit=cover"
+  ],
+  "next-size-adjust": [
+    ""
+  ],
+  "description": [
+    "Create a stunning digital wedding invitation in minutes. Video entry invites, RSVP, event pages, and elegant templates — one link for every guest, anywhere in the world."
+  ],
+  "application-name": [
+    "ANOTYPE"
+  ],
+  "author": [
+    "ANOTYPE"
+  ],
+  "creator": [
+    "ANOTYPE"
+  ],
+  "publisher": [
+    "ANOTYPE"
+  ],
+  "robots": [
+    "index, follow"
+  ],
+  "googlebot": [
+    "index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"
+  ],
+  "format-detection": [
+    "telephone=no, address=no, email=no"
+  ],
+  "og:title": [
+    "Digital Wedding Invitation Website with RSVP | ANOTYPE"
+  ],
+  "og:description": [
+    "Create a stunning digital wedding invitation in minutes. Video entry invites, RSVP, event pages, and elegant templates — one link for every guest, anywhere in the world."
+  ],
+  "og:url": [
+    "https://anotype.com"
+  ],
+  "og:site_name": [
+    "ANOTYPE"
+  ],
+  "og:locale": [
+    "en_IN"
+  ],
+  "og:image": [
+    "/assets/images/misc/landscape.jpg"
+  ],
+  "og:image:width": [
+    "1200"
+  ],
+  "og:image:height": [
+    "630"
+  ],
+  "og:image:alt": [
+    "Digital Wedding Invitation Website with RSVP | ANOTYPE"
+  ],
+  "og:locale:alternate": [
+    "en_GB",
+    "en_AU",
+    "en_CA"
+  ],
+  "og:type": [
+    "website"
+  ],
+  "twitter:card": [
+    "summary_large_image"
+  ],
+  "twitter:title": [
+    "Digital Wedding Invitation Website with RSVP | ANOTYPE"
+  ],
+  "twitter:description": [
+    "Create a stunning digital wedding invitation in minutes. Video entry invites, RSVP, event pages, and elegant templates — one link for every guest, anywhere in the world."
+  ],
+  "twitter:image": [
+    "/assets/images/misc/landscape.jpg"
+  ],
+  "title": "Digital Wedding Invitation Website with RSVP | ANOTYPE"
+}

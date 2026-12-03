@@ -1,0 +1,522 @@
+[
+  {
+    "id": "punjabisikhtheme",
+    "name": "Heer & Pheras",
+    "tagline": "Punjabi Sikh wedding invitation with video entry and phulkari art.",
+    "description": "A vibrant Punjabi Sikh digital wedding invitation featuring cinematic entry and hero videos, Ik Onkar blessings, swinging phumman tassels, sarson da khet fields, 3-heart scratch reveal date, photo carousel, and animated butterfly companion.",
+    "price": 799,
+    "priceDisplay": "₹799",
+    "extraVersionPrice": 299,
+    "extraVersionPriceDisplay": "₹299",
+    "coverImage": "/assets/images/misc/landscape.jpg",
+    "previewImage": "/assets/images/misc/landscape.jpg",
+    "tags": [
+      "Punjabi",
+      "Sikh",
+      "Phulkari",
+      "Maroon & Gold",
+      "Luxury"
+    ],
+    "popular": false,
+    "isNew": true,
+    "featuredRank": 1,
+    "previewMode": "iframe",
+    "previewFolder": "punjabisikhtheme",
+    "previewVideo": null,
+    "secondVersionPrices": {
+      "copy": 299,
+      "fresh": 499
+    },
+    "thumbnail": "/assets/images/misc/landscape.jpg"
+  },
+  {
+    "id": "fairytaletheme",
+    "name": "Fairytale Storybook",
+    "tagline": "A storybook with your names on the cover opens, and your fairytale begins.",
+    "description": "A painted fairytale wedding invitation where a storybook is the opening: your initials and names ride on its cover, guests tap to open it, and the book carries them into the story while your names write themselves on its last page, which stays as the hero. An entry video is optional and plays first when chosen. Then the clouds part for the first page with both families, a fairy flies over three glittering hearts that dissolve into golden dust to reveal your date with a live countdown, a vintage photo booth that prints your photos as strips, your events as video event cards that turn in like pages or a day-by-day timeline, your venue in an arched storybook window with the fairy perched on top, a built-in RSVP, a letter to your guests sealed with your logo or initials, and a little storybook that closes on \"happily ever after\". Four palettes (Storybook, Rosewood, Sea Glass, Golden Hour) and four font pairings.",
+    "price": 799,
+    "priceDisplay": "₹799",
+    "extraVersionPrice": 299,
+    "extraVersionPriceDisplay": "₹299",
+    "coverImage": "/assets/images/misc/landscape.jpg",
+    "previewImage": "/assets/images/misc/landscape.jpg",
+    "tags": [
+      "Fairytale",
+      "Storybook",
+      "Whimsical",
+      "Pastel",
+      "Illustrated",
+      "Modern"
+    ],
+    "popular": false,
+    "isNew": true,
+    "featuredRank": 1,
+    "previewMode": "iframe",
+    "previewFolder": "fairytaletheme",
+    "previewVideo": null,
+    "secondVersionPrices": {
+      "copy": 299,
+      "fresh": 499
+    },
+    "thumbnail": "/assets/images/misc/landscape.jpg"
+  },
+  {
+    "id": "radhakrishnatheme",
+    "name": "Radha Krishna",
+    "tagline": "One film opens your invitation: leaves part, divine hands, and Radha Krishna carry your names.",
+    "description": "A Radha Krishna wedding invitation where one film is both the opening and the hero: guests tap the leaves with your monogram (or your own logo), divine hands part them, and Radha Krishna appear with your names written over the film, which keeps looping as the hero. An entry video is optional and plays first when chosen. Then the invitation with Shri Ganesh and both families in English and Hindi, gold scratch tiles that reveal your date with a live countdown, your venue opening from a gold ring to full screen, your events as video event cards beside a gold thread or as a day-by-day timeline, your shayari typed over the Ganga where the rivers meet, a photo booth that prints your photos as polaroids, a built-in RSVP and a closing under a starlit sky. Four palettes (Peacock, Neel, Kamal, Tulsi) and four font pairings.",
+    "price": 799,
+    "priceDisplay": "₹799",
+    "extraVersionPrice": 299,
+    "extraVersionPriceDisplay": "₹299",
+    "coverImage": "/assets/images/misc/landscape.jpg",
+    "previewImage": "/assets/images/misc/landscape.jpg",
+    "tags": [
+      "Radha Krishna",
+      "Hindu",
+      "Traditional",
+      "Divine",
+      "Pastel",
+      "Luxury"
+    ],
+    "popular": false,
+    "isNew": true,
+    "featuredRank": 1,
+    "previewMode": "iframe",
+    "previewFolder": "radhakrishnatheme",
+    "previewVideo": null,
+    "secondVersionPrices": {
+      "copy": 299,
+      "fresh": 499
+    },
+    "thumbnail": "/assets/images/misc/landscape.jpg"
+  },
+  {
+    "id": "gardenwindowtheme",
+    "name": "Garden Window",
+    "tagline": "Fly through a floral window into a sunlit meadow where your names arrive.",
+    "description": "A painted garden wedding invitation: an envelope entry, a floral window that opens onto a sunlit meadow with your monogram and names, a framed invitation card with an optional verse and both families, rose petals that blow away from three gold-edged hearts to reveal your date with a live countdown, polaroids of your love story taped in the garden, a winding order of the day as a timeline or as video event cards with directions, your venue inside a rose-grown garden arch, a built-in RSVP, a closing letter to your guests and a meadow footer. Four palettes (Rosewood, Sage, Lavender, Dusk) and four font pairings.",
+    "price": 799,
+    "priceDisplay": "₹799",
+    "extraVersionPrice": 299,
+    "extraVersionPriceDisplay": "₹299",
+    "coverImage": "/assets/images/misc/landscape.jpg",
+    "previewImage": "/assets/images/misc/landscape.jpg",
+    "tags": [
+      "Garden",
+      "Floral",
+      "Pastel",
+      "Romantic",
+      "Luxury"
+    ],
+    "popular": false,
+    "isNew": true,
+    "featuredRank": 1,
+    "previewMode": "iframe",
+    "previewFolder": "gardenwindowtheme",
+    "previewVideo": null,
+    "secondVersionPrices": {
+      "copy": 299,
+      "fresh": 499
+    },
+    "thumbnail": "/assets/images/misc/landscape.jpg"
+  },
+  {
+    "id": "rubywaltztheme",
+    "name": "Starlight Reception",
+    "tagline": "A candle-lit ballroom where the lights come up on your first dance.",
+    "description": "A romantic ballroom wedding reception invitation: an animated candle-lit hero (or your own video), a wax-sealed envelope that opens as guests scroll, scratch-heart date reveal with countdown, a choice of cinematic or framed photo gallery, a day-by-day timeline drawn as a ribbon thread, venue card and built-in RSVP — in three jewel-toned palettes and four calligraphy font pairings.",
+    "price": 799,
+    "priceDisplay": "₹799",
+    "extraVersionPrice": 299,
+    "extraVersionPriceDisplay": "₹299",
+    "coverImage": "/assets/images/misc/landscape.jpg",
+    "previewImage": "/assets/images/misc/landscape.jpg",
+    "tags": [
+      "Ballroom",
+      "Reception",
+      "Wine & Champagne",
+      "Romantic",
+      "Luxury"
+    ],
+    "popular": false,
+    "isNew": true,
+    "featuredRank": 2,
+    "previewMode": "iframe",
+    "previewFolder": "rubywaltztheme",
+    "previewVideo": null,
+    "secondVersionPrices": {
+      "copy": 299,
+      "fresh": 499
+    },
+    "thumbnail": "/assets/images/misc/landscape.jpg"
+  },
+  {
+    "id": "noornikahtheme",
+    "name": "Noor-e-Nikah",
+    "tagline": "An emerald mihrab, lantern light and a pearl crescent for your Nikah.",
+    "description": "A Muslim wedding / Nikah invitation: an arch-window hero video with your names (or your own video), a mihrab invitation card with your choice of Islamic logo and Bismillah, a Quranic verse band, gold-foil arches that blow away like sand to reveal the date with a live countdown, event cards on a gold thread with dress code and venue details, a venue card, photo swiper, built-in RSVP and a closing with dua, compliments and contact numbers — in emerald or ruby, with three calligraphy font pairings.",
+    "price": 799,
+    "priceDisplay": "₹799",
+    "extraVersionPrice": 299,
+    "extraVersionPriceDisplay": "₹299",
+    "coverImage": "/assets/images/misc/landscape.jpg",
+    "previewImage": "/assets/images/misc/landscape.jpg",
+    "tags": [
+      "Muslim",
+      "Nikah",
+      "Emerald",
+      "Gold",
+      "Luxury"
+    ],
+    "popular": false,
+    "isNew": true,
+    "featuredRank": 3,
+    "previewMode": "iframe",
+    "previewFolder": "noornikahtheme",
+    "previewVideo": null,
+    "secondVersionPrices": {
+      "copy": 299,
+      "fresh": 499
+    },
+    "thumbnail": "/assets/images/misc/landscape.jpg"
+  },
+  {
+    "id": "royalblushtheme",
+    "name": "Royal Blush",
+    "tagline": "Regal rose gold with day & night moods.",
+    "description": "A regal blush and rose gold digital wedding invitation featuring Day/Night hero background toggling, sacred mantras, 3-heart scratch reveal date, multi-layout ceremony timelines, photo frame dress code cards, and featured video playback.",
+    "price": 799,
+    "priceDisplay": "₹799",
+    "extraVersionPrice": 299,
+    "extraVersionPriceDisplay": "₹299",
+    "coverImage": "/assets/images/misc/landscape.jpg",
+    "previewImage": "/assets/images/misc/landscape.jpg",
+    "tags": [
+      "Blush",
+      "Rose Gold",
+      "Royal",
+      "Luxury"
+    ],
+    "popular": true,
+    "featuredRank": 1,
+    "previewMode": "iframe",
+    "previewFolder": "royalblushtheme",
+    "previewVideo": null,
+    "secondVersionPrices": {
+      "copy": 299,
+      "fresh": 499
+    },
+    "thumbnail": "/assets/images/misc/landscape.jpg"
+  },
+  {
+    "id": "beachtheme",
+    "name": "Beach & Coastal Ocean",
+    "tagline": "Ocean breeze and idyllic coastal romance.",
+    "description": "An idyllic ocean teal, sun-bleached sand, and gold luxury coastal wedding invitation featuring cinematic hero video, interactive sand-reveal save the date hearts with countdown, alternating beach photography flipbook, multi-chapter love story carousel, animated coastal event cards, and tide-receding shoreline footer.",
+    "price": 799,
+    "priceDisplay": "₹799",
+    "extraVersionPrice": 299,
+    "extraVersionPriceDisplay": "₹299",
+    "coverImage": "/assets/images/misc/landscape.jpg",
+    "previewImage": "/assets/images/misc/landscape.jpg",
+    "tags": [
+      "Beach",
+      "Coastal",
+      "Ocean",
+      "Teal",
+      "Gold",
+      "Luxury",
+      "Destination"
+    ],
+    "popular": true,
+    "featuredRank": 2,
+    "previewMode": "iframe",
+    "previewFolder": "beachtheme",
+    "previewVideo": null,
+    "secondVersionPrices": {
+      "copy": 299,
+      "fresh": 499
+    },
+    "thumbnail": "/assets/images/misc/landscape.jpg"
+  },
+  {
+    "id": "blushtheme",
+    "name": "Blush & Gold",
+    "tagline": "Soft blush tones and gleaming gold accents.",
+    "description": "An elegant, luxury wedding invitation template designed with soft blush tones and gleaming gold accents.",
+    "price": 599,
+    "priceDisplay": "₹599",
+    "extraVersionPrice": 299,
+    "extraVersionPriceDisplay": "₹299",
+    "coverImage": "/assets/images/misc/landscape.jpg",
+    "previewImage": "/assets/images/misc/landscape.jpg",
+    "tags": [
+      "Blush",
+      "Gold",
+      "Indian",
+      "Luxury"
+    ],
+    "popular": true,
+    "featuredRank": 3,
+    "previewMode": "iframe",
+    "previewFolder": "blushtheme",
+    "previewVideo": null,
+    "secondVersionPrices": {
+      "copy": 299,
+      "fresh": 499
+    },
+    "thumbnail": "/assets/images/misc/landscape.jpg"
+  },
+  {
+    "id": "modernblisstemplate",
+    "name": "Modern Bliss",
+    "tagline": "Contemporary minimal plum & antique-gold luxury.",
+    "description": "A contemporary minimal design in plum and antique gold, with lace details. Features include a full-screen pre-wedding video intro, scroll-reveal stacked polaroid galleries, venue mapping, and complete digital RSVP responses.",
+    "price": 799,
+    "priceDisplay": "₹799",
+    "extraVersionPrice": 299,
+    "extraVersionPriceDisplay": "₹299",
+    "coverImage": "/assets/images/misc/landscape.jpg",
+    "previewImage": "/assets/images/misc/landscape.jpg",
+    "tags": [
+      "Plum",
+      "Gold",
+      "Luxury",
+      "Modern"
+    ],
+    "popular": false,
+    "previewMode": "iframe",
+    "previewFolder": "modernblisstemplate",
+    "previewVideo": null,
+    "secondVersionPrices": {
+      "copy": 299,
+      "fresh": 499
+    },
+    "thumbnail": "/assets/images/misc/landscape.jpg"
+  },
+  {
+    "id": "goldenmemoriestemplate",
+    "name": "Golden Memories",
+    "tagline": "Classic cream & gold with cinematic romance.",
+    "description": "A classic cream and gold wedding invitation template with cinematic entrance video, interactive photo grids, love story timeline, detailed day schedules, and an inline RSVP manager.",
+    "price": 599,
+    "priceDisplay": "₹599",
+    "extraVersionPrice": 299,
+    "extraVersionPriceDisplay": "₹299",
+    "coverImage": "/assets/images/misc/landscape.jpg",
+    "previewImage": "/assets/images/misc/landscape.jpg",
+    "tags": [
+      "Cream",
+      "Gold",
+      "Elegant",
+      "Luxury"
+    ],
+    "popular": false,
+    "previewMode": "iframe",
+    "previewFolder": "goldenmemoriestemplate",
+    "previewVideo": null,
+    "secondVersionPrices": {
+      "copy": 299,
+      "fresh": 499
+    },
+    "thumbnail": "/assets/images/misc/landscape.jpg"
+  },
+  {
+    "id": "ivorygoldtheme",
+    "name": "Ivory & Gold",
+    "tagline": "Timeless serenity and gilded alpine majesty.",
+    "description": "An elegant mountain-inspired ivory and gold digital invitation. Includes full-screen video background, portrait family columns, customized dress code vectors, and instant RSVP guest export.",
+    "price": 599,
+    "priceDisplay": "₹599",
+    "extraVersionPrice": 299,
+    "extraVersionPriceDisplay": "₹299",
+    "coverImage": "/assets/images/misc/landscape.jpg",
+    "previewImage": "/assets/images/misc/landscape.jpg",
+    "tags": [
+      "Ivory",
+      "Gold",
+      "Elegant",
+      "Luxury"
+    ],
+    "popular": false,
+    "previewMode": "iframe",
+    "previewFolder": "ivorygoldtheme",
+    "previewVideo": null,
+    "secondVersionPrices": {
+      "copy": 299,
+      "fresh": 499
+    },
+    "thumbnail": "/assets/images/misc/landscape.jpg"
+  },
+  {
+    "id": "templetalestemplate",
+    "name": "Temple Tales",
+    "tagline": "Regal South Indian temple traditions and kolam.",
+    "description": "A regal Kanchipuram South Indian themed invitation with animated temple doors entry gate, kolam vector countdown clock, photo grids, and sub-event maps.",
+    "price": 599,
+    "priceDisplay": "₹599",
+    "extraVersionPrice": 299,
+    "extraVersionPriceDisplay": "₹299",
+    "coverImage": "/assets/images/misc/landscape.jpg",
+    "previewImage": "/assets/images/misc/landscape.jpg",
+    "tags": [
+      "Temple",
+      "South Indian",
+      "Maroon",
+      "Gold",
+      "Luxury"
+    ],
+    "popular": false,
+    "previewMode": "iframe",
+    "previewFolder": "templetalestemplate",
+    "previewVideo": null,
+    "secondVersionPrices": {
+      "copy": 299,
+      "fresh": 499
+    },
+    "thumbnail": "/assets/images/misc/landscape.jpg"
+  },
+  {
+    "id": "sagegoldtheme",
+    "name": "Sage & Gold Luxury",
+    "tagline": "Ethereal sage green and gilded luxury.",
+    "description": "An ethereal sage green and gold luxury digital invitation featuring video entry gate, hero background video, arch cards with medallion frames, scripture section, and digital RSVP.",
+    "price": 599,
+    "priceDisplay": "₹599",
+    "extraVersionPrice": 299,
+    "extraVersionPriceDisplay": "₹299",
+    "coverImage": "/assets/images/misc/landscape.jpg",
+    "previewImage": "/assets/images/misc/landscape.jpg",
+    "tags": [
+      "Sage",
+      "Gold",
+      "Luxury",
+      "Minimal"
+    ],
+    "popular": false,
+    "previewMode": "iframe",
+    "previewFolder": "sagegoldtheme",
+    "previewVideo": null,
+    "secondVersionPrices": {
+      "copy": 299,
+      "fresh": 499
+    },
+    "thumbnail": "/assets/images/misc/landscape.jpg"
+  },
+  {
+    "id": "sageelegancetheme",
+    "name": "Sage Elegance",
+    "tagline": "Cinematic envelope reveal and confetti celebration.",
+    "description": "An ethereal South Indian luxury wedding invitation featuring cinematic envelope video flap entrance, 3-card interactive scratch reveal with confetti, framed love story swipe carousel, jagged dark sage schedules, and interactive RSVP couple quiz.",
+    "price": 799,
+    "priceDisplay": "₹799",
+    "extraVersionPrice": 299,
+    "extraVersionPriceDisplay": "₹299",
+    "coverImage": "/assets/images/misc/landscape.jpg",
+    "previewImage": "/assets/images/misc/landscape.jpg",
+    "tags": [
+      "Sage",
+      "Gold",
+      "Tamil",
+      "South Indian",
+      "Luxury"
+    ],
+    "popular": false,
+    "previewMode": "iframe",
+    "previewFolder": "sageelegancetheme",
+    "previewVideo": null,
+    "secondVersionPrices": {
+      "copy": 299,
+      "fresh": 499
+    },
+    "thumbnail": "/assets/images/misc/landscape.jpg"
+  },
+  {
+    "id": "royalmaroontheme",
+    "name": "Royal Maroon & Gold",
+    "tagline": "Kanchipuram royale maroon and swinging frames.",
+    "description": "A regal Kanchipuram Royale maroon & gold luxury digital wedding invitation featuring full-screen hero video, gold petal ambient animation, GSAP flower tracking timeline, swinging portrait dress code frames, venue mapping, and complete digital RSVP.",
+    "price": 799,
+    "priceDisplay": "₹799",
+    "extraVersionPrice": 299,
+    "extraVersionPriceDisplay": "₹299",
+    "coverImage": "/assets/images/misc/landscape.jpg",
+    "previewImage": "/assets/images/misc/landscape.jpg",
+    "tags": [
+      "Maroon",
+      "Gold",
+      "Royal",
+      "Kanchipuram",
+      "Luxury"
+    ],
+    "popular": false,
+    "previewMode": "iframe",
+    "previewFolder": "royalmaroontheme",
+    "previewVideo": null,
+    "secondVersionPrices": {
+      "copy": 299,
+      "fresh": 499
+    },
+    "thumbnail": "/assets/images/misc/landscape.jpg"
+  },
+  {
+    "id": "crimsonivortheme",
+    "name": "Crimson & Ivory Luxury",
+    "tagline": "Sacred Nikah elegance and timeless scripture.",
+    "description": "A timeless Muslim & luxury wedding digital invitation featuring video entry gate, cinematic hero background video, Quranic verse scripture card, live countdown clock, interactive schedule timeline with scrolling flower tracker, photo story gallery, wax seal RSVP modal, and no-gifts registry note.",
+    "price": 599,
+    "priceDisplay": "₹599",
+    "extraVersionPrice": 299,
+    "extraVersionPriceDisplay": "₹299",
+    "coverImage": "/assets/images/misc/landscape.jpg",
+    "previewImage": "/assets/images/misc/landscape.jpg",
+    "tags": [
+      "Crimson",
+      "Ivory",
+      "Muslim",
+      "Nikah",
+      "Luxury",
+      "Gold"
+    ],
+    "popular": false,
+    "previewMode": "iframe",
+    "previewFolder": "crimsonivortheme",
+    "previewVideo": null,
+    "secondVersionPrices": {
+      "copy": 299,
+      "fresh": 499
+    },
+    "thumbnail": "/assets/images/misc/landscape.jpg"
+  },
+  {
+    "id": "botanicalbloomtheme",
+    "name": "Botanical Bloom",
+    "tagline": "Enchanting garden romance with blooming florals.",
+    "description": "An enchanting forest green and blush floral digital wedding invitation featuring an entrance video gate, falling petals, interactive Spread Some Love wreath, horizontal polaroid story track, English Pastels dress code, and an interactive Garden of Love where guest flowers bloom in real time upon RSVP.",
+    "price": 599,
+    "priceDisplay": "₹599",
+    "extraVersionPrice": 299,
+    "extraVersionPriceDisplay": "₹299",
+    "coverImage": "/assets/images/misc/landscape.jpg",
+    "previewImage": "/assets/images/misc/landscape.jpg",
+    "tags": [
+      "Floral",
+      "Botanical",
+      "Forest Green",
+      "Blush",
+      "Pastel",
+      "Garden",
+      "Luxury"
+    ],
+    "popular": false,
+    "previewMode": "iframe",
+    "previewFolder": "botanicalbloomtheme",
+    "previewVideo": null,
+    "secondVersionPrices": {
+      "copy": 299,
+      "fresh": 499
+    },
+    "thumbnail": "/assets/images/misc/landscape.jpg"
+  }
+]

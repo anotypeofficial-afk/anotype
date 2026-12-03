@@ -1,0 +1,94 @@
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What if I pay and don’t like it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You never pay before you’ve seen it. Share your details with us on WhatsApp: we prepare your invitation draft first, and you pay (Classic ₹599, Premium ₹799, or Custom ₹1,999) only when you approve it to publish."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do my guests need an app or a login?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Guests open your link in any browser, on any phone, with no app and no sign-up. Text is large and clear, with one tap for directions and one tap to RSVP, so even elders find it easy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long will my invitation stay live?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every plan (Classic, Premium, and Custom) includes 1 full year of hosting on your own personal link (bride-groom.anotype.com)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I change things after it’s live?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Classic includes 1 revision round, Premium includes 2 revisions, and Custom includes 3 revisions. Your personal bride-groom.anotype.com link stays the same so guests always see updates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "I already have a printed card or PDF. Can you help?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Just send a photo of your card or paste your event details on WhatsApp. We extract the names, dates, venues and functions, and share a draft within 2 days max."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I change the colours and fonts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Most designs come with colour looks and font pairings to choose from, and you can customise sections, background music, and your own wording. For something completely bespoke, choose our custom-made studio."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I switch to a different design later?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each order is tied to the design you confirm on WhatsApp when publishing, so switching themes after publishing requires a new order. Everything inside your design (colours, fonts, music, photos and text) stays yours to update."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the Wedding Planner included in a plan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wedding Planner add-ons are coming soon. Right now, our live focus is custom-crafted digital wedding invitation websites (Classic ₹599, Premium ₹799, Custom ₹1,999)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the Invite Film?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Digital and vertical WhatsApp video invite cards (₹399) are launching soon. Message us on WhatsApp if you would like to pre-book alongside your wedding website."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can each family have its own invite?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Add a second family copy (for the bride’s and groom’s sides separately) for just ₹299 on Classic or Premium plans."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I place an order and pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "All ANOTYPE orders happen directly on WhatsApp. Tap any Order on WhatsApp button with your chosen design or plan, approve your preview draft, and pay securely via UPI or bank transfer."
+      }
+    }
+  ]
+}
