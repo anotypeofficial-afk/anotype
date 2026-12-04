@@ -67,7 +67,7 @@ export function ExploreSection() {
                 <span className="nv-xe-back" />
                 <span className="nv-xe-flap" />
                 <span className="nv-xe-card">
-                  <img src={card.img} alt="" decoding="async" />
+                  <img src={card.img} alt="" loading="lazy" decoding="async" />
                 </span>
                 <span className="nv-xe-pocket" />
                 <span className="nv-xe-seal">

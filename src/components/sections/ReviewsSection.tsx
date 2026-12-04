@@ -77,7 +77,7 @@ export function ReviewsSection() {
                 >
                   <i className="nv-tape" aria-hidden="true" />
                   <span className="nv-pol-im">
-                    <img src={rev.image} alt={rev.couple} decoding="async" />
+                    <img src={rev.image} alt={rev.couple} loading="lazy" decoding="async" />
                   </span>
                   <figcaption>{rev.couple}</figcaption>
                 </figure>

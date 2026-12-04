@@ -155,19 +155,30 @@ export function ScrollThread() {
       );
     };
 
-    const rafId = requestAnimationFrame(compute);
-    const onResize = () => requestAnimationFrame(compute);
-    window.addEventListener("resize", onResize, { passive: true });
+    let rafId = requestAnimationFrame(compute);
+    let roTimer: ReturnType<typeof setTimeout> | undefined;
+    const scheduleCompute = () => {
+      if (roTimer) clearTimeout(roTimer);
+      roTimer = setTimeout(() => {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = requestAnimationFrame(compute);
+      }, 120);
+    };
+
+    window.addEventListener("resize", scheduleCompute, { passive: true });
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => requestAnimationFrame(compute));
+      document.fonts.ready.then(() => {
+        rafId = requestAnimationFrame(compute);
+      });
     }
 
-    const ro = new ResizeObserver(() => requestAnimationFrame(compute));
+    const ro = new ResizeObserver(scheduleCompute);
     ro.observe(root);
 
     return () => {
       cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", onResize);
+      if (roTimer) clearTimeout(roTimer);
+      window.removeEventListener("resize", scheduleCompute);
       ro.disconnect();
     };
   }, []);
@@ -181,29 +192,45 @@ export function ScrollThread() {
     const len = fg.getTotalLength();
     fg.style.strokeDasharray = String(len);
 
+    // Pre-cache marker DOM nodes and numeric Y thresholds once per geometry pass
+    const cachedMarkers = Array.from(host.querySelectorAll<HTMLElement>("i, b")).map((el) => ({
+      el,
+      y: parseFloat(el.style.top || "0"),
+      tied: el.classList.contains("is-tied"),
+    }));
+
+    let scrollRaf = 0;
     const updateProgress = () => {
+      scrollRaf = 0;
       const hostTop = host.getBoundingClientRect().top;
       const viewportMid = window.innerHeight * 0.58;
-      // Convert viewport scanline to host-relative coordinate cleanly
       const scanY = viewportMid - hostTop;
       const span = Math.max(1, geom.endY - geom.startY);
       const pct = Math.max(0, Math.min(1, (scanY - geom.startY) / span));
       fg.style.strokeDashoffset = String(len * (1 - pct));
 
-      const markers = host.querySelectorAll<HTMLElement>("i, b");
-      markers.forEach((el) => {
-        const y = parseFloat(el.style.top || "0");
-        if (scanY >= y) {
-          el.classList.add("is-tied");
-        } else {
-          el.classList.remove("is-tied");
+      for (let i = 0; i < cachedMarkers.length; i++) {
+        const m = cachedMarkers[i];
+        const shouldTie = scanY >= m.y;
+        if (shouldTie !== m.tied) {
+          m.tied = shouldTie;
+          m.el.classList.toggle("is-tied", shouldTie);
         }
-      });
+      }
+    };
+
+    const onScroll = () => {
+      if (!scrollRaf) {
+        scrollRaf = requestAnimationFrame(updateProgress);
+      }
     };
 
     updateProgress();
-    window.addEventListener("scroll", updateProgress, { passive: true });
-    return () => window.removeEventListener("scroll", updateProgress);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+    };
   }, [geom]);
 
   useEffect(() => {
@@ -225,29 +252,19 @@ export function ScrollThread() {
           }
         });
       },
-      { rootMargin: "160px 0px 160px 0px", threshold: 0.01 }
+      { rootMargin: "220px 0px 220px 0px", threshold: 0.01 }
     );
 
     reveals.forEach((el) => {
-      if (el.getBoundingClientRect().top < window.innerHeight + 160) {
+      if (el.getBoundingClientRect().top < window.innerHeight + 220) {
         revealEl(el);
       } else {
         io.observe(el);
       }
     });
 
-    const onScroll = () => {
-      reveals.forEach((el) => {
-        if (!el.classList.contains("is-in") && el.getBoundingClientRect().top < window.innerHeight + 160) {
-          revealEl(el);
-          io.unobserve(el);
-        }
-      });
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       io.disconnect();
-      window.removeEventListener("scroll", onScroll);
     };
   }, []);
 

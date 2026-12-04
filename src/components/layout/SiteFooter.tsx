@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BRAND, whatsappOrderUrl } from "@/config/brand";
 
 export function SiteFooter() {
   return (
@@ -9,14 +10,24 @@ export function SiteFooter() {
             <img
               src="/assets/images/logo/anotype-logo.png"
               alt="ANOTYPE"
-              width={912}
-              height={195}
+              width={456}
+              height={98}
+              loading="lazy"
+              decoding="async"
               className="nv-logo-wordmark"
             />
           </span>
           <p>Digital Invitations · Every Celebration.</p>
-          <a className="nv-foot2-mail" href="mailto:contact@anotype.com">
-            contact@anotype.com
+          <a className="nv-foot2-mail" href={`mailto:${BRAND.email}`}>
+            {BRAND.email}
+          </a>
+          <a
+            className="nv-foot2-mail"
+            href={whatsappOrderUrl("Hi ANOTYPE, I want to know more about your invitations.")}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            WhatsApp · {BRAND.whatsappDisplay}
           </a>
         </div>
         <nav className="nv-foot2-col" aria-label="Product">
@@ -55,7 +66,13 @@ export function SiteFooter() {
               <Link href="/#nv-love">Stories</Link>
             </li>
             <li>
-              <Link href="/#nv-ask">Contact</Link>
+              <a
+                href={whatsappOrderUrl("Hi ANOTYPE, I would like to get in touch.")}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Contact
+              </a>
             </li>
           </ul>
         </nav>

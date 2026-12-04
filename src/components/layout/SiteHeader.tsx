@@ -2,14 +2,17 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { whatsappOrderUrl } from "@/config/brand";
+import { BRAND, whatsappOrderUrl } from "@/config/brand";
 
 export function SiteHeader({ isHome = true }: { isHome?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      const next = window.scrollY > 12;
+      setScrolled((prev) => (prev === next ? prev : next));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -27,22 +30,6 @@ export function SiteHeader({ isHome = true }: { isHome?: boolean }) {
     };
   }, [drawerOpen]);
 
-  const handleHelp = () => {
-    setDrawerOpen(false);
-    const ask = document.getElementById("nv-ask");
-    if (ask) {
-      ask.scrollIntoView({ behavior: "smooth", block: "start" });
-      const bubble = document.getElementById("nv-bubble");
-      if (bubble) {
-        bubble.classList.remove("is-pop");
-        void bubble.offsetWidth;
-        bubble.classList.add("is-pop");
-      }
-    } else {
-      window.location.href = "/#nv-ask";
-    }
-  };
-
   const navPrefix = isHome ? "" : "/";
 
   return (
@@ -57,8 +44,10 @@ export function SiteHeader({ isHome = true }: { isHome?: boolean }) {
             <img
               src="/assets/images/logo/anotype-logo.png"
               alt="ANOTYPE"
-              width={912}
-              height={195}
+              width={456}
+              height={98}
+              decoding="async"
+              fetchPriority="high"
               className="sh-logo-wordmark"
             />
           </Link>
@@ -72,16 +61,17 @@ export function SiteHeader({ isHome = true }: { isHome?: boolean }) {
             <Link href={`${navPrefix}#nv-studio`}>Custom-made</Link>
           </nav>
           <div className="sh-right">
-            <button
-              type="button"
+            <a
               className="sh-help"
-              aria-haspopup="dialog"
-              aria-expanded={drawerOpen}
-              onClick={handleHelp}
+              href={whatsappOrderUrl("Hi ANOTYPE, I have a question about a wedding invitation.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Contact ANOTYPE on WhatsApp ${BRAND.whatsappDisplay}`}
+              style={{ whiteSpace: "nowrap" }}
             >
               <svg
-                width={16}
-                height={16}
+                width={15}
+                height={15}
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -90,10 +80,10 @@ export function SiteHeader({ isHome = true }: { isHome?: boolean }) {
                 strokeLinejoin="round"
                 aria-hidden="true"
               >
-                <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5z" />
+                <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 1.9z" />
               </svg>
-              <span>Help</span>
-            </button>
+              <span>{BRAND.whatsappDisplay}</span>
+            </a>
             <a
               className="sh-signin"
               href={whatsappOrderUrl("Hi ANOTYPE, I would like to order a digital invitation.")}
@@ -174,7 +164,7 @@ export function SiteHeader({ isHome = true }: { isHome?: boolean }) {
             </span>
             <span>
               <b>Welcome to ANOTYPE</b>
-              <small>Order directly on WhatsApp</small>
+              <small>WhatsApp · {BRAND.whatsappDisplay}</small>
             </span>
           </div>
           <nav className="sh-dgroup" aria-label="On this page">
@@ -223,7 +213,7 @@ export function SiteHeader({ isHome = true }: { isHome?: boolean }) {
               <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5z" />
               </svg>
-              Order on WhatsApp
+              Order on WhatsApp ({BRAND.whatsappDisplay})
             </a>
             <Link className="sh-i" role="menuitem" href="/wedding-invitation-templates" onClick={() => setDrawerOpen(false)}>
               <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

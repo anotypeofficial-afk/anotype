@@ -70,6 +70,19 @@
   }
 }
 
+@media (max-width: 440px) {
+  .sh-help {
+    padding: 0 10px 0 8px;
+    font-size: 12px;
+    gap: 5px;
+    height: 34px;
+  }
+}
+
+.nv-thread .is-fg {
+  transition: none;
+}
+
 /* Unified Luxury Pearl Envelope + Navy & Gold Wax Seal */
 .nv-env-back {
   background:
