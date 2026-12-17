@@ -83,6 +83,12 @@
   transition: none;
 }
 
+.nv .nv-cta > a.nv-btn:not(.is-ghost):not(.is-light) {
+  color: #f6f5f2;
+  border-bottom: 0;
+  padding-bottom: 15px;
+}
+
 /* Unified Luxury Pearl Envelope + Navy & Gold Wax Seal */
 .nv-env-back {
   background:
