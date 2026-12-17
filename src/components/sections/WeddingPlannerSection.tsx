@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CheckIcon, HeartSvg, VibeyFaceSvg } from "../motion/CrayonIcons";
 import { whatsappOrderUrl } from "@/config/brand";
+import { trackWhatsAppClick } from "@/lib/anotype-backend";
 
 export function WeddingPlannerSection() {
   const [open, setOpen] = useState(false);
@@ -128,6 +129,7 @@ export function WeddingPlannerSection() {
             )}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackWhatsAppClick({ source: "Wedding Planner Waitlist" })}
           >
             Ask about Wedding Website &amp; upcoming planner <span className="nv-arr" aria-hidden="true">→</span>
           </a>

@@ -16,6 +16,10 @@ export interface ThemeItem {
   extraVersionPriceDisplay: string;
   coverImage: string;
   previewImage: string;
+  iframeUrl?: string | null;
+  status?: "live" | "coming-soon";
+  isCustomCreated?: boolean;
+  createdAt?: string;
   tags: string[];
   popular: boolean;
   isNew?: boolean;

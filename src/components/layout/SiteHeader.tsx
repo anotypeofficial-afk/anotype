@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { BRAND, whatsappOrderUrl } from "@/config/brand";
+import { trackWhatsAppClick } from "@/lib/anotype-backend";
 
 export function SiteHeader({ isHome = true }: { isHome?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
@@ -68,6 +69,7 @@ export function SiteHeader({ isHome = true }: { isHome?: boolean }) {
               rel="noopener noreferrer"
               aria-label={`Contact ANOTYPE on WhatsApp ${BRAND.whatsappDisplay}`}
               style={{ whiteSpace: "nowrap" }}
+              onClick={() => trackWhatsAppClick({ source: "Header Phone Pill" })}
             >
               <svg
                 width={15}
@@ -89,6 +91,7 @@ export function SiteHeader({ isHome = true }: { isHome?: boolean }) {
               href={whatsappOrderUrl("Hi ANOTYPE, I would like to order a digital invitation.")}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackWhatsAppClick({ source: "Header Order CTA" })}
             >
               <svg
                 width={15}
@@ -208,7 +211,10 @@ export function SiteHeader({ isHome = true }: { isHome?: boolean }) {
               href={whatsappOrderUrl("Hi ANOTYPE, I would like to order a digital invitation.")}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => setDrawerOpen(false)}
+              onClick={() => {
+                trackWhatsAppClick({ source: "Mobile Drawer Order CTA" });
+                setDrawerOpen(false);
+              }}
             >
               <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5z" />

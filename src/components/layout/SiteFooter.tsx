@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { BRAND, whatsappOrderUrl } from "@/config/brand";
+import { trackWhatsAppClick } from "@/lib/anotype-backend";
 
 export function SiteFooter() {
   return (
@@ -26,6 +29,7 @@ export function SiteFooter() {
             href={whatsappOrderUrl("Hi ANOTYPE, I want to know more about your invitations.")}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackWhatsAppClick({ source: "Footer WhatsApp" })}
           >
             WhatsApp · {BRAND.whatsappDisplay}
           </a>
@@ -70,6 +74,7 @@ export function SiteFooter() {
                 href={whatsappOrderUrl("Hi ANOTYPE, I would like to get in touch.")}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick({ source: "Footer Contact" })}
               >
                 Contact
               </a>

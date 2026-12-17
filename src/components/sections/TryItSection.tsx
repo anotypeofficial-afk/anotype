@@ -3,10 +3,13 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { CheckIcon } from "../motion/CrayonIcons";
 import { ComingSoonCover } from "../motion/ComingSoonCover";
-import { PICKER_TONES, themes, THEME_PICKER_THUMB } from "@/data/site-data";
+import { PICKER_TONES } from "@/data/site-data";
 import { whatsappOrderUrl } from "@/config/brand";
+import { trackWhatsAppClick } from "@/lib/anotype-backend";
+import { useAllInvitations } from "@/lib/use-invitations";
 
 export function TryItSection() {
+  const { themes } = useAllInvitations();
   const [name1, setName1] = useState("");
   const [name2, setName2] = useState("");
   const [selectedIdx, setSelectedIdx] = useState(0);
@@ -17,9 +20,9 @@ export function TryItSection() {
   const rowRef = useRef<HTMLDivElement>(null);
 
   const current = themes[selectedIdx] || themes[0];
-  const tier = current.price >= 799 ? "Premium" : "Classic";
-  // const thumb = THEME_PICKER_THUMB[current.id] || current.coverImage;
-  void THEME_PICKER_THUMB;
+  const tier = current.price >= 1999 ? "Custom" : current.price >= 799 ? "Premium" : "Classic";
+  const hasCustomCover =
+    Boolean(current.coverImage) && current.coverImage !== "/assets/images/misc/landscape.jpg";
   const display1 = name1.trim() || "Simran";
   const display2 = name2.trim() || "Arjun";
 
@@ -116,12 +119,21 @@ export function TryItSection() {
                     type="button"
                     className={`nv-tpk ${on ? "is-on" : ""}`}
                     aria-pressed={on}
-                    title={`${t.name} · ${tTier} (Demo coming soon)`}
+                    title={`${t.name} · ${tTier}`}
                     onClick={() => handleSelectTheme(idx)}
                   >
                     <span className="nv-tpk-st">
-                      
-                      <ComingSoonCover title={t.name} variant={idx % 2 === 0 ? "pearl" : "navy"} compact />
+                      {t.coverImage && t.coverImage !== "/assets/images/misc/landscape.jpg" ? (
+                        <img
+                          src={t.coverImage}
+                          alt={t.name}
+                          loading="lazy"
+                          decoding="async"
+                          style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                        />
+                      ) : (
+                        <ComingSoonCover title={t.name} variant={idx % 2 === 0 ? "pearl" : "navy"} compact />
+                      )}
                       <span className="nv-tpk-ok" aria-hidden="true">
                         <CheckIcon />
                       </span>
@@ -160,6 +172,16 @@ export function TryItSection() {
               )}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackWhatsAppClick({
+                  source: "Try It Section",
+                  themeId: current.id,
+                  themeName: current.name,
+                  planTier: tier,
+                  price: current.price,
+                  coupleNames: `${display1} & ${display2}`,
+                })
+              }
             >
               Order this design on WhatsApp <span className="nv-arr" aria-hidden="true">→</span>
             </a>
@@ -187,95 +209,112 @@ export function TryItSection() {
         <div className="nv-try-a nv-rv">
           <div className={`nv-ph ${transitioning ? "is-out" : ""}`} id="nv-try-ph">
             <div className="nv-ph-in nv-ph-live">
-              <div
-                className="nv-art"
-                style={{
-                  position: "relative",
-                  width: "100%",
-                  height: "100%",
-                  background:
-                    "radial-gradient(circle at 75% 20%, rgba(200,165,69,0.22), transparent 55%), linear-gradient(160deg, #0f2038 0%, #162b4a 60%, #0b1729 100%)",
-                }}
-              >
-                
-                <div
-                  style={{
-                    position: "absolute",
-                    inset: "14px",
-                    border: "1px solid rgba(200,165,69,0.42)",
-                    borderRadius: "20px",
-                    pointerEvents: "none",
-                  }}
+              {current.iframeUrl ? (
+                <iframe
+                  src={current.iframeUrl}
+                  title={`${current.name} live interactive invitation`}
+                  style={{ width: "100%", height: "100%", border: 0, background: "#fff" }}
+                  loading="lazy"
                 />
+              ) : (
                 <div
+                  className="nv-art"
                   style={{
-                    position: "absolute",
-                    inset: 0,
+                    position: "relative",
+                    width: "100%",
+                    height: "100%",
                     background:
-                      "linear-gradient(180deg,rgba(15,32,56,.18) 0%,rgba(15,32,56,.10) 45%,rgba(15,32,56,.78) 100%)",
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "flex-end",
-                    alignItems: "center",
-                    padding: "24px 18px 28px",
-                    textAlign: "center",
-                    color: "#fffdf9",
+                      "radial-gradient(circle at 75% 20%, rgba(200,165,69,0.22), transparent 55%), linear-gradient(160deg, #0f2038 0%, #162b4a 60%, #0b1729 100%)",
                   }}
                 >
-                  <span
-                    style={{
-                      position: "absolute",
-                      top: "26px",
-                      font: "700 9.5px/1 var(--nv-lato),Lato,sans-serif",
-                      letterSpacing: ".2em",
-                      textTransform: "uppercase",
-                      padding: "6px 12px",
-                      borderRadius: "999px",
-                      background: "rgba(200,165,69,.16)",
-                      border: "1px solid rgba(200,165,69,.5)",
-                      color: "#f5edd4",
-                    }}
-                  >
-                    Demo Coming Soon
-                  </span>
-                  <small
-                    style={{
-                      font: "600 10px/1.4 var(--nv-lato),Lato,sans-serif",
-                      letterSpacing: ".26em",
-                      textTransform: "uppercase",
-                      opacity: 0.92,
-                      marginBottom: "8px",
-                    }}
-                  >
-                    You are invited
-                  </small>
+                  {hasCustomCover && (
+                    <img
+                      src={current.coverImage}
+                      alt={current.name}
+                      loading="lazy"
+                      decoding="async"
+                      style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+                    />
+                  )}
                   <div
                     style={{
-                      font: "italic 500 28px/1.12 var(--nv-playfair),'Playfair Display',Georgia,serif",
-                      textShadow: "0 2px 12px rgba(0,0,0,.45)",
+                      position: "absolute",
+                      inset: "14px",
+                      border: "1px solid rgba(200,165,69,0.42)",
+                      borderRadius: "20px",
+                      pointerEvents: "none",
                     }}
-                  >
-                    {display1}
-                    <span style={{ display: "block", fontSize: "18px", opacity: 0.85, margin: "2px 0" }}>
-                      &amp;
-                    </span>
-                    {display2}
-                  </div>
-                  <span
+                  />
+                  <div
                     style={{
-                      marginTop: "12px",
-                      font: "500 11px/1.2 var(--nv-lato),Lato,sans-serif",
-                      padding: "6px 14px",
-                      borderRadius: "999px",
-                      background: "rgba(255,253,249,.18)",
-                      border: "1px solid rgba(255,253,249,.4)",
-                      backdropFilter: "blur(4px)",
+                      position: "absolute",
+                      inset: 0,
+                      background:
+                        "linear-gradient(180deg,rgba(15,32,56,.18) 0%,rgba(15,32,56,.10) 45%,rgba(15,32,56,.78) 100%)",
+                      display: "flex",
+                      flexDirection: "column",
+                      justifyContent: "flex-end",
+                      alignItems: "center",
+                      padding: "24px 18px 28px",
+                      textAlign: "center",
+                      color: "#fffdf9",
                     }}
                   >
-                    {current.name}
-                  </span>
+                    <span
+                      style={{
+                        position: "absolute",
+                        top: "26px",
+                        font: "700 9.5px/1 var(--nv-lato),Lato,sans-serif",
+                        letterSpacing: ".2em",
+                        textTransform: "uppercase",
+                        padding: "6px 12px",
+                        borderRadius: "999px",
+                        background: "rgba(200,165,69,.16)",
+                        border: "1px solid rgba(200,165,69,.5)",
+                        color: "#f5edd4",
+                      }}
+                    >
+                      {current.status === "live" ? "Live Design" : "Demo Coming Soon"}
+                    </span>
+                    <small
+                      style={{
+                        font: "600 10px/1.4 var(--nv-lato),Lato,sans-serif",
+                        letterSpacing: ".26em",
+                        textTransform: "uppercase",
+                        opacity: 0.92,
+                        marginBottom: "8px",
+                      }}
+                    >
+                      You are invited
+                    </small>
+                    <div
+                      style={{
+                        font: "italic 500 28px/1.12 var(--nv-playfair),'Playfair Display',Georgia,serif",
+                        textShadow: "0 2px 12px rgba(0,0,0,.45)",
+                      }}
+                    >
+                      {display1}
+                      <span style={{ display: "block", fontSize: "18px", opacity: 0.85, margin: "2px 0" }}>
+                        &amp;
+                      </span>
+                      {display2}
+                    </div>
+                    <span
+                      style={{
+                        marginTop: "12px",
+                        font: "500 11px/1.2 var(--nv-lato),Lato,sans-serif",
+                        padding: "6px 14px",
+                        borderRadius: "999px",
+                        background: "rgba(255,253,249,.18)",
+                        border: "1px solid rgba(255,253,249,.4)",
+                        backdropFilter: "blur(4px)",
+                      }}
+                    >
+                      {current.name}
+                    </span>
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           </div>
           <span className="nv-tag" id="nv-try-tag">

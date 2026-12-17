@@ -3,18 +3,19 @@
 import { useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { ComingSoonCover } from "../motion/ComingSoonCover";
-import { themes, THEME_PICKER_THUMB } from "@/data/site-data";
+import { trackWhatsAppClick } from "@/lib/anotype-backend";
+import { getPreviewHref, useAllInvitations } from "@/lib/use-invitations";
 
 export function ThemeCatalogSection() {
+  const { themes } = useAllInvitations();
   const featured = themes.slice(0, 8);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [activeDot, setActiveDot] = useState(0);
 
   const handleShare = (themeId: string) => {
-    const url =
-      typeof window !== "undefined"
-        ? `${window.location.origin}/preview/theme/${themeId}`
-        : `/preview/theme/${themeId}`;
+    const item = featured.find((t) => t.id === themeId);
+    const rel = item ? getPreviewHref(item) : `/preview/theme/${themeId}`;
+    const url = typeof window !== "undefined" ? `${window.location.origin}${rel}` : rel;
     if (navigator.clipboard?.writeText) {
       navigator.clipboard.writeText(url).catch(() => {});
     }
@@ -39,35 +40,62 @@ export function ThemeCatalogSection() {
 
         <div className="nv-pc-row">
           {featured.map((theme, idx) => {
-            // const thumb = THEME_PICKER_THUMB[theme.id] || theme.coverImage;
-            void THEME_PICKER_THUMB;
-            const badge = theme.price >= 799 ? "Premium" : "Classic";
+            const hasCustomCover =
+              Boolean(theme.coverImage) &&
+              theme.coverImage !== "/assets/images/misc/landscape.jpg";
+            const badge =
+              theme.status === "live" || theme.iframeUrl
+                ? "Live Demo"
+                : theme.price >= 1999
+                ? "Custom"
+                : theme.price >= 799
+                ? "Premium"
+                : "Classic";
+            const previewHref = getPreviewHref(theme);
             return (
               <article
                 key={theme.id}
-                className="nv-pc nv-rv"
+                className="nv-pc nv-rv is-in"
                 style={{ "--i": idx } as CSSProperties}
               >
                 <div className="nv-pc-media">
                   <Link
                     className="nv-pc-im"
-                    aria-label={`${theme.name} details (demo coming soon)`}
+                    aria-label={`${theme.name} details`}
                     tabIndex={-1}
-                    href={`/preview/theme/${theme.id}`}
+                    href={previewHref}
                   >
-                    
-                    <ComingSoonCover
-                      title={theme.name}
-                      subtitle="Interactive Demo Soon"
-                      variant={idx % 2 === 0 ? "pearl" : "navy"}
-                    />
+                    {hasCustomCover ? (
+                      <img
+                        src={theme.coverImage}
+                        alt={theme.name}
+                        loading="lazy"
+                        decoding="async"
+                        style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                      />
+                    ) : (
+                      <ComingSoonCover
+                        title={theme.name}
+                        subtitle={theme.status === "live" ? "Live Invite Demo" : "Interactive Demo Soon"}
+                        variant={idx % 2 === 0 ? "pearl" : "navy"}
+                      />
+                    )}
                     <span className="nv-pc-badge">{badge}</span>
                   </Link>
                   <Link
                     className="nv-pc-eye"
                     aria-label={`Live preview of ${theme.name}`}
                     title="Live preview"
-                    href={`/preview/theme/${theme.id}`}
+                    href={previewHref}
+                    onClick={() =>
+                      trackWhatsAppClick({
+                        source: "Catalog Preview View",
+                        themeId: theme.id,
+                        themeName: theme.name,
+                        planTier: badge,
+                        price: theme.price,
+                      })
+                    }
                   >
                     <svg viewBox="0 0 24 24" width={17} height={17} aria-hidden="true">
                       <path
@@ -90,7 +118,7 @@ export function ThemeCatalogSection() {
 
                 <div className="nv-pc-t">
                   <h3>
-                    <Link href={`/preview/theme/${theme.id}`}>{theme.name}</Link>
+                    <Link href={previewHref}>{theme.name}</Link>
                   </h3>
                   <p>{theme.tagline}</p>
                   <div className="nv-pc-f">

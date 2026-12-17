@@ -3,6 +3,7 @@
 import { useState, type CSSProperties } from "react";
 import { CheckIcon, CrayonSparkle, HeartSvg } from "../motion/CrayonIcons";
 import { whatsappOrderUrl } from "@/config/brand";
+import { trackWhatsAppClick } from "@/lib/anotype-backend";
 
 type Tier = "classic" | "premium" | "custom";
 type AddonKey = "base" | "second";
@@ -194,6 +195,14 @@ export function PlansSection() {
               )}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackWhatsAppClick({
+                  source: "Plans Section",
+                  planTier: tInfo.label,
+                  price: total,
+                  secondCopy: addon === "second",
+                })
+              }
             >
               Order on WhatsApp <span className="nv-arr" aria-hidden="true">→</span>
             </a>

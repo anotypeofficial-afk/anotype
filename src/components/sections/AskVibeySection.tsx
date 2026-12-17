@@ -3,6 +3,7 @@
 import { Fragment, useState } from "react";
 import { FAQS } from "@/data/site-data";
 import { whatsappOrderUrl } from "@/config/brand";
+import { trackWhatsAppClick } from "@/lib/anotype-backend";
 import { CrayonBlossom, CrayonClover, CrayonSparkle, VibeyFaceSvg } from "../motion/CrayonIcons";
 
 export function AskVibeySection() {
@@ -79,6 +80,7 @@ export function AskVibeySection() {
             href={whatsappOrderUrl("Hi ANOTYPE, I have a question.")}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackWhatsAppClick({ source: "FAQ Section" })}
           >
             <svg
               width={16}

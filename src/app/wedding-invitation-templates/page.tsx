@@ -6,17 +6,20 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { ComingSoonCover } from "@/components/motion/ComingSoonCover";
 import { CrayonFilterDefs } from "@/components/motion/CrayonIcons";
-import { FONT_VAR_CLASSES, themes, THEME_PICKER_THUMB } from "@/data/site-data";
+import { FONT_VAR_CLASSES } from "@/data/site-data";
+import { getPreviewHref, useAllInvitations } from "@/lib/use-invitations";
 
 export default function TemplatesCatalogPage() {
-  const [tierFilter, setTierFilter] = useState<"all" | "classic" | "premium">("all");
+  const { themes } = useAllInvitations();
+  const [tierFilter, setTierFilter] = useState<"all" | "live" | "classic" | "premium">("all");
   const [query, setQuery] = useState("");
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return themes.filter((t) => {
-      if (tierFilter === "classic" && t.price !== 599) return false;
-      if (tierFilter === "premium" && t.price !== 799) return false;
+      if (tierFilter === "live" && t.status !== "live" && !t.iframeUrl) return false;
+      if (tierFilter === "classic" && t.price >= 799) return false;
+      if (tierFilter === "premium" && t.price < 799) return false;
       if (!q) return true;
       return (
         t.name.toLowerCase().includes(q) ||
@@ -24,7 +27,7 @@ export default function TemplatesCatalogPage() {
         t.tags.some((tag) => tag.toLowerCase().includes(q))
       );
     });
-  }, [tierFilter, query]);
+  }, [themes, tierFilter, query]);
 
   return (
     <div className={`nv ${FONT_VAR_CLASSES}`} id="nv">
@@ -60,7 +63,8 @@ export default function TemplatesCatalogPage() {
                 {(
                   [
                     ["all", `All (${themes.length})`],
-                    ["premium", "Premium · ₹799"],
+                    ["live", "Live Demos"],
+                    ["premium", "Premium · ₹799+"],
                     ["classic", "Classic · ₹599"],
                   ] as const
                 ).map(([key, label]) => (
@@ -98,9 +102,18 @@ export default function TemplatesCatalogPage() {
 
             <div className="nv-pc-row">
               {filtered.map((theme, idx) => {
-                // const thumb = THEME_PICKER_THUMB[theme.id] || theme.coverImage;
-                void THEME_PICKER_THUMB;
-                const badge = theme.price >= 799 ? "Premium" : "Classic";
+                const hasCustomCover =
+                  Boolean(theme.coverImage) &&
+                  theme.coverImage !== "/assets/images/misc/landscape.jpg";
+                const badge =
+                  theme.status === "live" || theme.iframeUrl
+                    ? "Live Demo"
+                    : theme.price >= 1999
+                    ? "Custom"
+                    : theme.price >= 799
+                    ? "Premium"
+                    : "Classic";
+                const previewHref = getPreviewHref(theme);
                 return (
                   <article
                     key={theme.id}
@@ -108,20 +121,29 @@ export default function TemplatesCatalogPage() {
                     style={{ "--i": idx } as CSSProperties}
                   >
                     <div className="nv-pc-media">
-                      <Link className="nv-pc-im" href={`/preview/theme/${theme.id}`}>
-                        
-                        <ComingSoonCover
-                          title={theme.name}
-                          subtitle="Interactive Demo Soon"
-                          variant={idx % 2 === 0 ? "pearl" : "navy"}
-                        />
+                      <Link className="nv-pc-im" href={previewHref}>
+                        {hasCustomCover ? (
+                          <img
+                            src={theme.coverImage}
+                            alt={theme.name}
+                            loading="lazy"
+                            decoding="async"
+                            style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                          />
+                        ) : (
+                          <ComingSoonCover
+                            title={theme.name}
+                            subtitle={theme.status === "live" ? "Live Invite Demo" : "Interactive Demo Soon"}
+                            variant={idx % 2 === 0 ? "pearl" : "navy"}
+                          />
+                        )}
                         <span className="nv-pc-badge">{badge}</span>
                       </Link>
                       <Link
                         className="nv-pc-eye"
                         aria-label={`Live preview of ${theme.name}`}
                         title="Live preview"
-                        href={`/preview/theme/${theme.id}`}
+                        href={previewHref}
                       >
                         <svg viewBox="0 0 24 24" width={17} height={17} aria-hidden="true">
                           <path
@@ -136,13 +158,13 @@ export default function TemplatesCatalogPage() {
                     </div>
                     <div className="nv-pc-t">
                       <h3>
-                        <Link href={`/preview/theme/${theme.id}`}>{theme.name}</Link>
+                        <Link href={previewHref}>{theme.name}</Link>
                       </h3>
                       <p>{theme.tagline}</p>
                       <div className="nv-pc-f">
                         <span>{theme.priceDisplay}</span>
                         <Link
-                          href={`/preview/theme/${theme.id}`}
+                          href={previewHref}
                           style={{ fontSize: "13px", fontWeight: 700, color: "var(--wine, #0f2038)" }}
                         >
                           Preview →
